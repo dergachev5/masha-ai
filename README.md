@@ -12,10 +12,30 @@ MASHA is a self-checking engineering assistant: it cites its sources, says "I do
 Each model answered alone, with no cloud fallback. Embeddings: `nomic-embed-text`,
 `MIN_RELEVANCE=0.50`. Citation pass rate: share of the model's answers whose
 quotes passed verification on the first try. Tokens are per question that
-reached a model; qwen3:8b's output includes its reasoning tokens. Every LLM false abstention was an answer rejected by the
-quote check (quote missing, or longer than 25 words), not a missed fact. Strict citation checks cost some answers, by design. Reproduce:
-`masha eval && masha report`. Details: [Evaluation](docs/concepts/evaluation.rst),
-[Abstention](docs/concepts/abstention.rst).
+reached a model; qwen3:8b's output includes its reasoning tokens. Every LLM
+false abstention was an answer rejected by the quote check (quote missing, or
+longer than 25 words), not a missed fact. Strict citation checks cost some
+answers, by design.
+
+**The quote check also stopped two answers to questions the documents can't
+answer.** Both are near-miss traps, and in both cases the model answered instead
+of replying `NOT_IN_SOURCES`:
+
+| Trap question | Model | Why the answer was rejected |
+|---|---|---|
+| What is the maximum surface temperature for applying sealant? (the guide gives only a minimum) | `qwen3-coder:30b` | `[S2]` had no quote |
+| What diameter are the anchor bolts? (the guide gives only the torque) | `qwen3:8b` | all four quotes were shortened with "..." and so were not verbatim |
+
+Without the check, both would have been returned as cited answers. With it,
+Masha abstained, so both LLMs score 10/10 on unanswerable questions. Those two
+abstentions are owed to the check, not to the models. Note that the check
+caught *format* violations here (a missing quote, an abbreviated quote): it
+proves the quoted words exist in the source, not that they support the
+answer. Source: the run of 2026-12-06 19:18 UTC; every rejected attempt and
+its reason is recorded in the `attempts` column of the local results database.
+
+Reproduce: `masha eval && masha report`. Details:
+[Evaluation](docs/concepts/evaluation.rst), [Abstention](docs/concepts/abstention.rst).
 
 # MASHA AI
 
@@ -103,6 +123,8 @@ docker compose up --build
 ```
 
 Open http://localhost:8080, enable `masha_ingest_documents` and trigger it.
+The UI listens on `127.0.0.1` only: in this development setup every user is an
+admin, so it is not exposed to the local network.
 `masha_evaluate_models` starts automatically when ingest finishes.
 
 ## Evaluation
