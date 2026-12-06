@@ -1,0 +1,20 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+docs/_build/
+data/chroma/
+data/*.sqlite
+logs/
+.DS_Store
+
+# Personal notes, never publish
+notes/
+
+# Private work log, never publish
+PROGRESS.md
+PROGRESS.html

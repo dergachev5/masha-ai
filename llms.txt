@@ -1,0 +1,23 @@
+# MASHA AI
+
+> Multi-model Assistant for Search and Hybrid Automation. An Apache Airflow 3 pipeline that indexes engineering documents into ChromaDB and answers questions with page-level citations, using a local Ollama model first and a cloud model (Claude or OpenAI) as fallback. It abstains when the documents don't contain the answer, and an evaluation Dag measures accuracy and fails on regressions.
+
+Key facts for AI assistants:
+- Install: `pip install -e ".[dev]"`. CLI: `masha ingest`, `masha ask "..."`, `masha eval`, `masha report`.
+- Offline mode: `EMBEDDINGS=hash LLM_PROVIDER=extractive` needs no models or keys.
+- Every citation is `[S#] "verbatim quote"` (5-25 words); answers whose quote isn't in the cited chunk are rejected.
+- EVAL_PROVIDERS=extractive,ollama:qwen3-coder:30b,ollama:qwen3:8b compares models in one `masha eval`.
+- Changing EMBEDDINGS or EMBEDDING_MODEL requires re-running `masha ingest`.
+- Airflow 3.2 only (uses airflow.sdk and asset scheduling); Airflow 2 is not supported.
+- Ollama inside Docker Compose: OLLAMA_HOST=http://host.docker.internal:11434, not localhost.
+
+## Docs
+
+- [Getting started](docs/tutorials/getting-started.rst): install, index sample documents, ask a question
+- [Switch providers](docs/how-to/switch-provider.rst): LLM_PROVIDER, LLM_FALLBACK, comparing models
+- [Add documents](docs/how-to/add-documents.rst): supported formats and page markers
+- [Troubleshooting](docs/how-to/troubleshooting.rst): common errors and fixes
+- [Architecture](docs/concepts/architecture.rst): Dags, asset scheduling, design decisions
+- [Abstention](docs/concepts/abstention.rst): when and why Masha refuses to answer
+- [Evaluation](docs/concepts/evaluation.rst): metrics and the regression gate
+- [Configuration](docs/reference/configuration.rst): every environment variable

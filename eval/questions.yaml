@@ -1,0 +1,215 @@
+# Evaluation set for the sample NW-200 documents.
+#
+# answerable: true  -> the documents contain the answer. The answer must
+#                      contain every expected keyword and cite expected_document.
+# answerable: false -> the documents do NOT contain the answer.
+#                      The only correct behavior is to abstain.
+#
+# Keep 20-30% of questions unanswerable so abstention is measured. Most of
+# them are near-miss traps: they use the documents' own words (anchor bolts,
+# SX-50, sealant temperature) but ask for a fact the documents don't state.
+
+questions:
+  - id: anchor-torque
+    question: What torque should the anchor bolts be tightened to?
+    answerable: true
+    expected_keywords: ["85"]
+    expected_document: nw200-installation-guide.md
+
+  - id: max-panel-weight
+    question: What is the maximum weight of a standard panel?
+    answerable: true
+    expected_keywords: ["620"]
+    expected_document: nw200-installation-guide.md
+
+  - id: crate-stacking
+    question: How many crates high can panel crates be stacked?
+    answerable: true
+    expected_keywords: ["two"]
+    expected_document: nw200-installation-guide.md
+
+  - id: stack-joint-range
+    question: What range must the vertical stack joint stay within?
+    answerable: true
+    expected_keywords: ["15", "25"]
+    expected_document: nw200-installation-guide.md
+
+  - id: wind-limit
+    question: Above what sustained wind speed must panel lifting stop?
+    answerable: true
+    expected_keywords: ["30"]
+    expected_document: nw200-installation-guide.md
+
+  - id: embed-tolerance
+    question: What should the installer do if an embed plate is outside tolerance from its design location?
+    answerable: true
+    expected_keywords: ["engineer"]
+    expected_document: nw200-installation-guide.md
+
+  - id: sealant-full-cure
+    question: How long does SX-50 sealant take to reach full cure?
+    answerable: true
+    expected_keywords: ["7 days"]
+    expected_document: nw200-sealant-specification.md
+
+  - id: backer-rod
+    question: What size backer rod should be installed in the joint?
+    answerable: true
+    expected_keywords: ["25%"]
+    expected_document: nw200-sealant-specification.md
+
+  - id: adhesion-frequency
+    question: How often must a field adhesion pull test be performed?
+    answerable: true
+    expected_keywords: ["150"]
+    expected_document: nw200-sealant-specification.md
+
+  - id: water-test-wait
+    question: How long after sealant application can sealed joints be water tested?
+    answerable: true
+    expected_keywords: ["48 hours"]
+    expected_document: nw200-sealant-specification.md
+
+  - id: panel-size
+    question: What is the standard size of an NW-200 panel?
+    answerable: true
+    expected_keywords: ["1500", "4200"]
+    expected_document: nw200-installation-guide.md
+
+  - id: heavy-panel-plan
+    question: What is required before lifting a panel heavier than 620 kg?
+    answerable: true
+    expected_keywords: ["lifting plan"]
+    expected_document: nw200-installation-guide.md
+
+  - id: dunnage-height
+    question: How high above grade must crates be stored?
+    answerable: true
+    expected_keywords: ["100 mm"]
+    expected_document: nw200-installation-guide.md
+
+  - id: outdoor-storage-limit
+    question: How long may panels be stored outdoors without protection?
+    answerable: true
+    expected_keywords: ["30 days"]
+    expected_document: nw200-installation-guide.md
+
+  - id: anchor-elevation-tolerance
+    question: What is the anchor installation tolerance in elevation?
+    answerable: true
+    expected_keywords: ["3 mm"]
+    expected_document: nw200-installation-guide.md
+
+  - id: stack-joint-nominal
+    question: What is the nominal width of the vertical stack joint?
+    answerable: true
+    expected_keywords: ["20 mm"]
+    expected_document: nw200-installation-guide.md
+
+  - id: horizontal-joint
+    question: What is the nominal horizontal joint between adjacent panels?
+    answerable: true
+    expected_keywords: ["12 mm"]
+    expected_document: nw200-installation-guide.md
+
+  - id: plumb-deviation
+    question: What is the maximum allowed plumb deviation over the full height of a panel?
+    answerable: true
+    expected_keywords: ["6 mm"]
+    expected_document: nw200-installation-guide.md
+
+  - id: gust-limit
+    question: Above what gust speed must panel lifting stop?
+    answerable: true
+    expected_keywords: ["40"]
+    expected_document: nw200-installation-guide.md
+
+  - id: water-test-standard
+    question: Which standard is used to water test the first installed bay?
+    answerable: true
+    expected_keywords: ["501.2"]
+    expected_document: nw200-installation-guide.md
+
+  - id: sx50-movement
+    question: What is the movement capability of SX-50 sealant?
+    answerable: true
+    expected_keywords: ["50%"]
+    expected_document: nw200-sealant-specification.md
+
+  - id: sealant-depth-min
+    question: What is the minimum depth of a perimeter sealant joint?
+    answerable: true
+    expected_keywords: ["6 mm"]
+    expected_document: nw200-sealant-specification.md
+
+  - id: primer
+    question: Which primer is applied to aluminum and concrete surfaces?
+    answerable: true
+    expected_keywords: ["P-7"]
+    expected_document: nw200-sealant-specification.md
+
+  - id: priming-window
+    question: How soon after priming must the sealant be applied?
+    answerable: true
+    expected_keywords: ["4 hours"]
+    expected_document: nw200-sealant-specification.md
+
+  - id: tack-free
+    question: How long does SX-50 take to become tack-free?
+    answerable: true
+    expected_keywords: ["60 minutes"]
+    expected_document: nw200-sealant-specification.md
+
+  - id: stack-joint-product
+    question: Which product is used to seal the stack joints?
+    answerable: true
+    expected_keywords: ["SE-20"]
+    expected_document: nw200-sealant-specification.md
+
+  # --- Unanswerable: the documents do not cover these ---
+  - id: fire-rating
+    question: What is the fire resistance rating of the spandrel insulation?
+    answerable: false
+
+  - id: warranty
+    question: How many years is the manufacturer warranty on glass units?
+    answerable: false
+
+  - id: crane-model
+    question: Which crane model is recommended for lifting the panels?
+    answerable: false
+
+  # Near-miss trap.
+  - id: anchor-bolt-diameter
+    question: What diameter are the anchor bolts?
+    answerable: false
+
+  # Near-miss trap.
+  - id: sealant-max-temp
+    question: What is the maximum surface temperature for applying sealant?
+    answerable: false
+
+  # Near-miss trap.
+  - id: sx50-colors
+    question: Which colors is SX-50 sealant available in?
+    answerable: false
+
+  # Near-miss trap.
+  - id: sx50-shelf-life
+    question: What is the shelf life of SX-50 sealant?
+    answerable: false
+
+  # Near-miss trap.
+  - id: glass-thickness
+    question: How thick is the glass in an NW-200 panel?
+    answerable: false
+
+  # Near-miss trap.
+  - id: panel-u-value
+    question: What is the thermal transmittance (U-value) of an NW-200 panel?
+    answerable: false
+
+  # Near-miss trap.
+  - id: torque-wrench-calibration
+    question: How often must the torque wrench be recalibrated?
+    answerable: false
