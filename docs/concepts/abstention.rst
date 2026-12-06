@@ -155,9 +155,11 @@ context, which made qwen3:8b worse (false abstention 4% → 12%).
 
 At every threshold, all false abstentions of the language models came from
 citation checks, not from the threshold: a quote longer than 25 words, a
-marker without a quote, or a quote shortened with "...". The checks
-stay strict. A stricter prompt was tried and dropped: it fixed none of these
-answers and made qwen3-coder:30b answer the ``sealant-max-temp`` trap.
+marker without a quote, or (only at 0.60) a quote shortened with "...". The
+checks stay strict. A stricter prompt about the quote format was tried at 0.50
+and dropped: it fixed one of qwen3-coder:30b's four rejected answers but made
+the model answer the ``sealant-max-temp`` trap, so accuracy stayed at 89% and
+correct abstention fell from 100% to 90%.
 
 Re-tune when you change the embedding model, ``TOP_K``, chunking, or the
 documents.

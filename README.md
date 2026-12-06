@@ -102,6 +102,7 @@ masha ask "How many years is the manufacturer warranty on glass units?"
 ```bash
 ollama pull nomic-embed-text
 ollama pull qwen3-coder:30b
+ollama pull qwen3:8b  # used by the evaluation (EVAL_PROVIDERS)
 export EMBEDDINGS=ollama LLM_PROVIDER=ollama
 masha ingest          # re-index: the embedding model changed
 masha ask "How long does SX-50 sealant take to reach full cure?"
@@ -123,9 +124,9 @@ docker compose up --build
 ```
 
 Open http://localhost:8080, enable `masha_ingest_documents` and trigger it.
+`masha_evaluate_models` starts automatically when ingest finishes.
 The UI listens on `127.0.0.1` only: in this development setup every user is an
 admin, so it is not exposed to the local network.
-`masha_evaluate_models` starts automatically when ingest finishes.
 
 ## Evaluation
 
@@ -138,9 +139,10 @@ masha report
 Runs the 36 questions in `eval/questions.yaml` (10 of them deliberately
 unanswerable, most of those near-miss traps) once per model and records
 accuracy, correct and false abstention rates, fallback rate, latency, tokens
-per answer and citation pass rate in `data/eval_results.sqlite`. Exits with code 1 if any model's accuracy dropped
-more than 5 points since its previous run. `masha report` shows the last runs
-of every model.
+per answer and citation pass rate in `data/eval_results.sqlite`. Exits with
+code 1 if any model's accuracy dropped more than 5 points since its previous
+run on the same question set. `masha report` shows the last runs of every
+model.
 
 ## Documentation
 
@@ -165,7 +167,7 @@ sphinx-build -W docs docs/_build/html
 
 ```
 dags/            Airflow Dags (ingest, evaluate)
-src/masha/       Python package: extract, chunk, embeddings, store, llm, answer, evaluate
+src/masha/       Python package: extract, chunk, embeddings, store, llm, citations, answer, evaluate, cli
 data/documents/  Sample documents (fictional NW-200 curtain wall system)
 eval/            Evaluation questions
 docs/            Sphinx documentation; docs/examples/ are executed by the tests
@@ -174,7 +176,7 @@ tests/           pytest suite, runs fully offline
 
 ## Status
 
-Version 0.1. Planned: semantic citation validation (does the source support
+v1 (package version 0.1.0), feature-frozen. Planned: semantic citation validation (does the source support
 the sentence?), evaluation trend charts, PDF sample set.
 
 The sample documents describe a fictional system. Don't use their values for

@@ -36,8 +36,10 @@ The local model answers but ``bad_citations`` appears in ``attempts``
 
 The ``detail`` field says which check failed. Usually the model left out the
 ``[S1]`` marker or the quote after it, or "quoted" a paraphrase instead of the
-exact source words (``quote is not in the source``). Smaller local models do
-this more often. Options: use a larger local model, set a
+exact source words (``quote is not in the source``). How often this happens
+depends on the model, not simply its size: in the published run the larger
+qwen3-coder:30b failed the check more often than qwen3:8b. The evaluation's
+``citation_pass_rate`` measures it. Options: use a larger local model, set a
 cloud ``LLM_FALLBACK``, or accept more abstentions. The evaluation's
 ``fallback_rate`` tells you how often this happens.
 

@@ -9,7 +9,8 @@ The evaluation set
 ------------------
 
 36 questions about the two sample documents: 26 answerable and 10
-unanswerable. Seven of the unanswerable ones are near-miss traps: they use the
+unanswerable. Eight of the unanswerable ones are near-miss traps
+(``crane-model`` and seven added for v1): they use the
 documents' own vocabulary but ask for a fact the documents don't state. For
 example, the guide gives the anchor bolt *torque* but not the bolt
 *diameter*, and the *minimum* sealant temperature but not a maximum. A system
