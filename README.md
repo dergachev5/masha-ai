@@ -179,5 +179,16 @@ tests/           pytest suite, runs fully offline
 v1 (package version 0.1.0), feature-frozen. Planned: semantic citation validation (does the source support
 the sentence?), evaluation trend charts, PDF sample set.
 
+## Feedback welcome
+
+Reviews of the documentation are especially welcome: unclear steps, missing
+context, examples that don't work as written. So are questions the evaluation
+set should include, especially near-miss traps, and ways an answer could get
+past the citation checks. Please
+[open an issue](https://github.com/dergachev5/masha-ai/issues) or a pull
+request. Pull requests follow [AGENTS.md](AGENTS.md): tests and the docs build
+must pass, and abstention and citation checks are never weakened to raise
+accuracy.
+
 The sample documents describe a fictional system. Don't use their values for
 real work.
