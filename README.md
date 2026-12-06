@@ -3,11 +3,13 @@ MASHA is a self-checking engineering assistant: it cites its sources, says "I do
 **Latest results** — 2026-12-06, MacBook Pro (Apple M5 Max, 128 GB), 36 questions
 (26 answerable, 10 unanswerable), run by the `masha_evaluate_models` Airflow Dag:
 
+**Best result:** `ollama:qwen3:8b`: 35 of 36 questions correct, 10 of 10 unanswerable questions abstained, 1 of 26 answerable questions wrongly abstained, 25 of 27 answers passed the citation check on the first try.
+
 | Model | Accuracy | Correct abstention | False abstention | Citation pass rate | Avg tokens in / out | Avg latency |
 |---|---|---|---|---|---|---|
-| `extractive` (no LLM, baseline) | 83% (30/36) | 70% (7/10) | 4% (1/26) | 100% (28/28) | 0 / 0 | 0.03 s |
-| `ollama:qwen3-coder:30b` | 89% (32/36) | 100% (10/10) | 15% (4/26) | 81% (22/27) | 595 / 37 | 0.58 s |
 | `ollama:qwen3:8b` | **97% (35/36)** | **100% (10/10)** | **4% (1/26)** | **93% (25/27)** | 597 / 213 | 2.76 s |
+| `ollama:qwen3-coder:30b` | 89% (32/36) | 100% (10/10) | 15% (4/26) | 81% (22/27) | 595 / 37 | 0.58 s |
+| `extractive` (no LLM, baseline) | 83% (30/36) | 70% (7/10) | 4% (1/26) | 100% (28/28) | 0 / 0 | 0.03 s |
 
 Each model answered alone, with no cloud fallback. Embeddings: `nomic-embed-text`,
 `MIN_RELEVANCE=0.50`. Citation pass rate: share of the model's answers whose
